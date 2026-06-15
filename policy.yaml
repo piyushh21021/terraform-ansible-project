@@ -1,0 +1,19 @@
+---
+- name: applying policies to the resource group
+  hosts: localhost
+  become: true
+  tasks:
+    - name: Update scaleset info using azure_rm_resource
+      azure_rm_resource:
+        resource_group: vm-rg
+        provider: Authorization
+        resource_type: policyAssignments
+        resource_name: allowed-locations-assignment
+        api_version: "2022-06-01"
+        body:
+          properties:
+            policyDefinitionId: "/providers/Microsoft.Authorization/policyDefinitions/e56962a6-4747-49cd-b67b-bf8b01975c4c"
+            parameters:
+              listOfAllowedLocations:
+                value:
+                  - centralindia
